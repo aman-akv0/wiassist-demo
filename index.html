@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WiAssist | IT Support Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #18243a;
+        }
+
+        header {
+            background: #172a52;
+            color: white;
+            padding: 22px max(24px, calc((100% - 1050px) / 2));
+        }
+
+        header strong {
+            font-size: 24px;
+        }
+
+        header small {
+            display: block;
+            color: #c9d6f4;
+            margin-top: 4px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            color: #2358a0;
+            background: #e2edff;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            margin: 22px 0 12px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #526079;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f2;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 16px #1728520b;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 22px #17285215;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-top: 0;
+            color: #172a52;
+        }
+
+        .note {
+            background: #fff8e6;
+            border-left: 4px solid #d89b19;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            background: #edf1f7;
+            padding: 3px 6px;
+            border-radius: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 24px;
+            text-align: center;
+            color: #758197;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 30px auto;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <strong>WiAssist</strong>
+        <small>Demo Employee Support Portal</small>
+    </header>
+
+    <main>
+
+        <span class="badge">TEST ENVIRONMENT</span>
+
+        <h1>How can we help you today?</h1>
+
+        <p>
+            Welcome to the WiAssist support portal.
+            Use the Moveworks chat widget to ask questions,
+            request help, or access your authorized support workflows.
+        </p>
+
+        <section class="grid">
+
+            <article class="card">
+                <h2>IT Support</h2>
+                <p>
+                    Get help with devices, applications
+                    and technical issues.
+                </p>
+            </article>
+
+            <article class="card">
+                <h2>Service Requests</h2>
+                <p>
+                    Ask WiAssist about incidents
+                    and service requests.
+                </p>
+            </article>
+
+            <article class="card">
+                <h2>Knowledge</h2>
+                <p>
+                    Search the knowledge sources
+                    available to your account.
+                </p>
+            </article>
+
+        </section>
+
+        <div class="note">
+            <strong>Moveworks Integration:</strong>
+            Your Bot ID has been configured.
+            Ensure that your Embedded AI Assistant
+            and SSO settings are enabled.
+        </div>
+
+    </main>
+
+    <footer>
+        WiAssist Demo | Not an official support portal
+    </footer>
+
+    <!-- Moveworks Embedded AI Assistant: US Prod 3 -->
+
+    <script>
+        (function () {
+
+            const botId = "4790830669983025501";
+
+            if (/^[a-zA-Z0-9_-]+$/.test(botId)) {
+
+                const script = document.createElement("script");
+
+                script.src =
+                    "https://webchat.prod3.us.moveworks.com/script/" +
+                    encodeURIComponent(botId);
+
+                script.async = true;
+
+                document.body.appendChild(script);
+
+            } else {
+
+                console.error("Invalid Moveworks Bot ID.");
+
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
